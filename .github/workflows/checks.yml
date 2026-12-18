@@ -1,0 +1,17 @@
+name: Offline checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bash-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax and offline fixture tests
+        run: |
+          bash -n verify-coral-kernel-readiness.sh
+          bash -n tests/test-readiness.sh
+          bash tests/test-readiness.sh

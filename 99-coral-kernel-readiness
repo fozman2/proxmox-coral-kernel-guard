@@ -1,0 +1,3 @@
+// Check the conventional GRUB default only after dpkg finishes its work.
+// Missing verifier or failed readiness returns a nonzero APT hook status.
+DPkg::Post-Invoke { "/usr/local/sbin/verify-coral-kernel-readiness.sh --boot-target"; };
